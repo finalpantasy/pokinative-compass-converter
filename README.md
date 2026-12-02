@@ -14,7 +14,7 @@ This repository contains no part of Compass: no files, no code and nothing decod
 
 ## Use
 
-1. Download `pokinative-compass-converter-1.0.0.zip` from [Releases](../../releases) and unpack it anywhere.
+1. Download `pokinative-compass-converter-1.0.0.zip` from the [PokiNative Compass Converter releases](https://github.com/finalpantasy/pokinative-compass-converter/releases) and unpack it anywhere.
 2. Close PokiNative if it is running.
 3. Double-click **`Convert-Compass.cmd`**. It asks for two folders:
    - your **PokiNative folder** (the target folder you chose in the PokiNative launcher);
@@ -32,10 +32,12 @@ Done: Compass v2.1.1.1 is the mod pack "compass" (2032 RomFS files, 6 plugin hoo
 Start it with the shortcut ...\Pokémon Violet Compass (PokiNative).lnk
 ```
 
-From a terminal, the same thing:
+From PowerShell in the extracted converter folder, the same conversion can be run with paths entered at the prompt:
 
-```
-<PokiNative folder>\python\python.exe compass_to_pokinative.py --compass "D:\Downloads\Pokemon_Compass_v2.1.1.1_VIOLET" --pokinative "D:\Games\PokiNative"
+```powershell
+$compass = Read-Host "Path to your extracted Compass folder"
+$pokinative = Read-Host "Path to your PokiNative folder"
+& (Join-Path $pokinative 'python\python.exe') '.\compass_to_pokinative.py' --compass $compass --pokinative $pokinative
 ```
 
 `--check` only checks the two folders and changes nothing. `--refresh` rebuilds the RomFS overlay, `--force` captures the plugin's hooks again and `--no-shortcut` skips the shortcut.
